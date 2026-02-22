@@ -1,4 +1,4 @@
-package com.ali_cr7.tickets.dommain;
+package com.ali_cr7.tickets.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,11 +25,12 @@ public class TicketType {
     private UUID id;
     @Column(name = "name",nullable = false)
     private String name;
+    @Column(name = "description")
+    private String description;
     @Column(name = "total_available")
     private Integer totalAvailable;
     @Column(name = "price",nullable = false)
     private Double price;
-
     @OneToMany(mappedBy = "ticketType",cascade = CascadeType.ALL)
     private List<Ticket> tickets = new ArrayList<>();
     @ManyToOne(fetch = FetchType.LAZY)
@@ -46,11 +47,11 @@ public class TicketType {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof TicketType that)) return false;
-        return Objects.equals(getId(), that.getId()) && Objects.equals(getName(), that.getName()) && Objects.equals(getTotalAvailable(), that.getTotalAvailable()) && Objects.equals(getPrice(), that.getPrice()) && Objects.equals(getCreatedAt(), that.getCreatedAt()) && Objects.equals(getUpdatedAt(), that.getUpdatedAt());
+        return Objects.equals(getId(), that.getId()) && Objects.equals(getName(), that.getName()) && Objects.equals(getDescription(), that.getDescription()) && Objects.equals(getTotalAvailable(), that.getTotalAvailable()) && Objects.equals(getPrice(), that.getPrice()) && Objects.equals(getCreatedAt(), that.getCreatedAt()) && Objects.equals(getUpdatedAt(), that.getUpdatedAt());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getName(), getTotalAvailable(), getPrice(), getCreatedAt(), getUpdatedAt());
+        return Objects.hash(getId(), getName(), getDescription(), getTotalAvailable(), getPrice(), getCreatedAt(), getUpdatedAt());
     }
 }

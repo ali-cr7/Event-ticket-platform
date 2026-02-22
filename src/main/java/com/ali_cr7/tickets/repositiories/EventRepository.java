@@ -1,0 +1,9 @@
+package com.ali_cr7.tickets.repositiories;
+
+import com.ali_cr7.tickets.domain.entities.Event;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface EventRepository extends JpaRepository<Event, UUID> {
+}

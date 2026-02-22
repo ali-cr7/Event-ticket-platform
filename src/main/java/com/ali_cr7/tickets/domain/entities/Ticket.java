@@ -1,4 +1,4 @@
-package com.ali_cr7.tickets.dommain;
+package com.ali_cr7.tickets.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;

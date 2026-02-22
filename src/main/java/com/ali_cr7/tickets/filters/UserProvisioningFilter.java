@@ -1,6 +1,6 @@
 package com.ali_cr7.tickets.filters;
 
-import com.ali_cr7.tickets.dommain.User;
+import com.ali_cr7.tickets.domain.entities.User;
 import com.ali_cr7.tickets.repositiories.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
