@@ -1,9 +1,8 @@
 package com.ali_cr7.tickets.controllers;
 
 import com.ali_cr7.tickets.domain.CreateEventRequest;
-import com.ali_cr7.tickets.domain.dto.CreateEventRequestDto;
-import com.ali_cr7.tickets.domain.dto.CreateEventResponseDto;
-import com.ali_cr7.tickets.domain.dto.ListEventResponseDto;
+import com.ali_cr7.tickets.domain.UpdateEventRequest;
+import com.ali_cr7.tickets.domain.dto.*;
 import com.ali_cr7.tickets.domain.entities.Event;
 import com.ali_cr7.tickets.mappers.EventMapper;
 import com.ali_cr7.tickets.services.EventService;
@@ -49,5 +48,36 @@ public class EventController {
         return ResponseEntity.ok(
                 events.map(eventMapper::toListEventResponseDto)
         );
+    }
+    @GetMapping(path = "/{eventId}")
+    public ResponseEntity<GetEventDetailsResponseDto> getEvent(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable UUID eventId
+    ) {
+       // Get the user's ID from the JWT token
+        UUID userId = parseUserId(jwt);
+       // Call the service layer and transform the response
+        return eventService.getEventForOrganizer(userId, eventId)
+                .map(eventMapper::toGetEventDetailsResponseDto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping(path = "/{eventId}")
+    public ResponseEntity<UpdateEventResponseDto> updateEvent(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable UUID eventId,
+            @Valid @RequestBody UpdateEventRequestDto updateEventRequestDto) {
+        UpdateEventRequest updateEventRequest = eventMapper.fromDto(updateEventRequestDto);
+        UUID userId = parseUserId(jwt);
+
+        Event updatedEvent = eventService.updateEventForOrganizer(
+                userId, eventId, updateEventRequest
+        );
+
+        UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponseDto(
+                updatedEvent);
+
+        return ResponseEntity.ok(updateEventResponseDto);
     }
 }

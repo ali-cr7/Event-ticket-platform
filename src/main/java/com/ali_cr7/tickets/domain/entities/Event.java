@@ -44,8 +44,7 @@ public class Event {
     private List<User> attendees = new ArrayList<>();
     @ManyToMany(mappedBy = "staffingEvents")
     private List<User> staff = new ArrayList<>();
-    @OneToMany(mappedBy = "event" , cascade = CascadeType.ALL)
-    private List<TicketType> ticketTypes = new ArrayList<>();
+
     @Column(name = "status" ,nullable = false)
     @Enumerated(EnumType.STRING)
     private EventStatusEnum status;
@@ -55,6 +54,8 @@ public class Event {
     @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TicketType> ticketTypes = new ArrayList<>();
 
     @Override
     public boolean equals(Object o) {
