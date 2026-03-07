@@ -3,6 +3,7 @@ package com.ali_cr7.tickets.services.impl;
 import com.ali_cr7.tickets.domain.UpdateEventRequest;
 import com.ali_cr7.tickets.domain.UpdateTicketTypeRequest;
 import com.ali_cr7.tickets.domain.entities.Event;
+import com.ali_cr7.tickets.domain.entities.EventStatusEnum;
 import com.ali_cr7.tickets.domain.entities.TicketType;
 import com.ali_cr7.tickets.domain.entities.User;
 import com.ali_cr7.tickets.domain.CreateEventRequest;
@@ -137,5 +138,16 @@ public class EventServiceImpl implements EventService {
         }
 
         return eventRepository.save(existingEvent);
+    }
+   @Transactional
+    @Override
+    public void deleteEventForOrganizer(UUID organizerId, UUID eventId) {
+        getEventForOrganizer(organizerId, eventId).ifPresent(eventRepository::delete);
+
+    }
+
+    @Override
+    public Page<Event> listPublishedEvents(Pageable pageable) {
+        return eventRepository.findByStatus(EventStatusEnum.PUBLISHED, pageable);
     }
 }

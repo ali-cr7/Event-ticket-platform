@@ -2,6 +2,7 @@ package com.ali_cr7.tickets.controllers;
 
 import com.ali_cr7.tickets.domain.dto.ErrorDto;
 import com.ali_cr7.tickets.exceptions.EventNotFoundException;
+import com.ali_cr7.tickets.exceptions.EventUpdateException;
 import com.ali_cr7.tickets.exceptions.TicketTypeNotFoundException;
 import com.ali_cr7.tickets.exceptions.UserNotFoundException;
 import jakarta.validation.ConstraintViolationException;
@@ -79,6 +80,14 @@ public class GlobalExceptionHandler {
         errorDto.setError("Event not found");
         return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
     }
+    @ExceptionHandler(EventUpdateException.class)
+    public ResponseEntity<ErrorDto> handleEventUpdateException(EventUpdateException ex) {
+        log.error("Caught EventUpdateException", ex);
+        ErrorDto errorDto = new ErrorDto();
+        errorDto.setError("Unable to update event");
+        return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+    }
+
 
 
 }
